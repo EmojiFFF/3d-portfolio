@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b14" />
+    <meta
+      name="description"
+      content="Neeraj Kumar — web developer focused on responsive websites, with video editing and graphic design as complementary skills."
+    />
+    <title>Neeraj Kumar — Web Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=46" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js" defer></script>
+    <script src="script.js?v=44" defer></script>
+  </head>
+  <body>
+    <div class="avatar-video-background" id="avatar-video-background" aria-hidden="true">
+      <video id="avatar-video" muted playsinline preload="auto" tabindex="-1">
+        <source src="kling_20261206_VIDEO_animate_1891_0.mp4" type="video/mp4" />
+      </video>
+      <div class="avatar-video-glow"></div>
+    </div>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="theme-backdrop" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-glow"></div>
+      <div class="ambient-grid"></div>
+      <div class="ambient-noise"></div>
+    </div>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="wordmark" href="#home" aria-label="Neeraj Kumar, home">NK<span class="wordmark-dots" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="primary-navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#resume">Resume</a>
+          <div class="theme-control">
+            <span>Theme</span>
+            <div class="theme-picker" id="theme-picker">
+              <button class="theme-trigger" id="theme-trigger" type="button" aria-label="Choose website theme" aria-haspopup="listbox" aria-expanded="false" aria-controls="theme-options">
+                <span id="theme-current">Dark</span>
+                <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" /></svg>
+              </button>
+              <div class="theme-options" id="theme-options" role="listbox" aria-label="Website themes" hidden></div>
+              <select class="theme-native-select" id="theme-select" aria-label="Choose website theme">
+                <option value="dark">Dark</option><option value="rose">Rose Light</option>
+                <option value="ocean">Ocean</option><option value="sunset">Sunset</option>
+                <option value="midnight">Midnight</option>
+                <option value="sand">Sand</option><option value="slate">Slate</option>
+              </select>
+            </div>
+          </div>
+          <a class="nav-cta" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy glass-panel">
+          <p class="eyebrow"><span class="status-dot"></span> WEB DEVELOPER <span class="eyebrow-secondary">· VIDEO EDITOR · GRAPHIC DESIGNER</span></p>
+          <h1>Building for<br /><span>the web.</span></h1>
+          <p class="hero-description">
+            I’m <strong>Neeraj Kumar</strong>, a web developer focused on responsive,
+            interactive websites. Video editing and graphic design are creative skills
+            I bring to the work.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#skills">Explore my skills <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="../Neeraj_Kumar_CV.pdf" target="_blank" rel="noopener">View my resume <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>WEB</strong><small>DEVELOPMENT FOCUS</small></div>
+            <span class="meta-divider"></span>
+            <div><strong>02<span>+</span></strong><small>YEARS VIDEO EDITING</small></div>
+            <span class="availability"><i></i> OPEN TO WEB OPPORTUNITIES</span>
+          </div>
+        </div>
+        <div class="hero-side-note" aria-hidden="true">
+          <span>CREATIVE</span><span>×</span><span>DETAIL</span>
+          <div class="scroll-line"></div>
+          <small>SCROLL TO EXPLORE</small>
+        </div>
+      </section>
+
+      <section class="work-section section-wrap" id="work">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span>01</span><i></i> SERVICES</div>
+            <h2>What I do<span>.</span></h2>
+          </div>
+          <p>Responsive websites first, supported by<br />video editing and graphic design.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card glass-panel project-wide">
+            <div class="project-image image-atlas" aria-hidden="true">
+              <span class="image-label">WEB DEVELOPMENT · DIGITAL EXPERIENCES</span>
+              <div class="atlas-preview">
+                <span class="preview-kicker">DISCOVER MORE, WORRY LESS</span>
+                <span class="preview-title">Ideas built<br />for the web.</span>
+                <span class="preview-pill">Web design &amp; development</span>
+                <div class="atlas-sun"></div>
+              </div>
+            </div>
+            <div class="project-meta"><div><h3>Web Development</h3><p>Responsive websites and digital experiences, thoughtfully built.</p></div><span class="project-type">Web design &amp; development</span></div>
+          </article>
+          <article class="project-card glass-panel">
+            <div class="project-image image-video" aria-hidden="true">
+              <span class="image-label">VIDEO EDITING · SHORT-FORM</span>
+              <div class="video-editor-preview"><div class="video-stage"><span class="video-kicker">SOCIAL VIDEO · SHORT-FORM</span><strong class="video-headline">MAKE IT<br />COUNT</strong><span class="video-play">▶</span></div><div class="video-timeline"><span></span><span></span><span></span><span></span></div></div>
+            </div>
+            <div class="project-meta"><div><h3>Video Editing</h3><p>Social, short-form, and gaming videos, edited with care.</p></div><span class="project-type">Video &amp; social</span></div>
+          </article>
+          <article class="project-card glass-panel">
+            <div class="project-image image-thumbnail" aria-hidden="true">
+              <span class="image-label">THUMBNAIL DESIGN · VISUALS</span>
+              <div class="thumbnail-preview"><span class="thumbnail-kicker">GAMING VIDEO</span><strong>CLUTCH<br />MOMENT!</strong><span class="thumbnail-footer">WATCH TILL THE END</span></div>
+            </div>
+            <div class="project-meta"><div><h3>Thumbnail &amp; Graphic Design</h3><p>Bold, readable visuals made to help content stand out.</p></div><span class="project-type">Creative design</span></div>
+          </article>
+        </div>
+        <p class="project-disclaimer">These are visual previews of my services, not commissioned client projects.</p>
+      </section>
+
+      <section class="about-section section-wrap" id="about">
+        <div class="section-kicker"><span>02</span><i></i> A LITTLE ABOUT ME</div>
+        <div class="about-layout">
+          <h2>Websites that<br /><span>feel effortless.</span></h2>
+          <div class="about-copy glass-panel">
+            <p class="about-lede">I’m a web developer creating websites and digital experiences.</p>
+            <p>
+              I also edit short-form social and gaming videos, design thumbnails, and create
+              graphics. I’ve spent two years refining my video-editing craft.
+            </p>
+            <p>
+              I enjoy playing chess and video games, and continue learning through my
+              Python Full Stack diploma.
+            </p>
+            <div class="about-signature">NEERAJ KUMAR <span>·</span> CREATIVE MIND</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-section section-wrap" id="skills">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span>03</span><i></i> WHAT I BRING</div>
+            <h2>Developer toolkit<span>.</span></h2>
+          </div>
+          <p>Web development is my focus; video and design<br />are complementary creative skills.</p>
+        </div>
+        <div class="skill-balls-stage" id="skill-balls-stage" aria-hidden="true">
+          <div class="skill-balls-caption">TECH STACK <span>· MOVE CURSOR TO PLAY</span></div>
+          <div class="skill-balls">
+            <div class="skill-ball" data-tech="html"><span class="skill-ball-mark">&lt;/&gt;</span><span class="skill-ball-label">HTML</span></div>
+            <div class="skill-ball" data-tech="css"><span class="skill-ball-mark">CSS</span><span class="skill-ball-label">CSS</span></div>
+            <div class="skill-ball" data-tech="javascript"><span class="skill-ball-mark">JS</span><span class="skill-ball-label">JavaScript</span></div>
+            <div class="skill-ball" data-tech="python"><span class="skill-ball-mark">Py</span><span class="skill-ball-label">Python</span></div>
+            <div class="skill-ball" data-tech="full-stack"><span class="skill-ball-mark">FS</span><span class="skill-ball-label">Full Stack</span></div>
+            <div class="skill-ball" data-tech="responsive"><span class="skill-ball-mark">RWD</span><span class="skill-ball-label">Responsive</span></div>
+          </div>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card glass-panel skill-feature">
+            <div class="card-topline"><span>01 / WEB DEVELOPMENT</span><span class="card-icon">&lt;/&gt;</span></div>
+            <h3>Web development</h3>
+            <p>Responsive interfaces and polished websites, built with thoughtful layouts and interactive details.</p>
+            <div class="tag-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive design</span></div>
+          </article>
+          <article class="skill-card glass-panel">
+            <div class="card-topline"><span>02 / CURRENT LEARNING</span><span class="card-icon">↗</span></div>
+            <h3>Python Full Stack</h3>
+            <p>Currently studying full-stack development and building on my web development foundations.</p>
+            <div class="tag-list"><span>Python</span><span>Full Stack</span><span>In progress</span></div>
+          </article>
+          <article class="skill-card glass-panel">
+            <div class="card-topline"><span>03 / VIDEO</span><span class="card-icon">▶</span></div>
+            <h3>Video editing</h3>
+            <p>Short-form, social media, and gaming videos shaped with clean pacing and polish.</p>
+            <div class="tag-list"><span>Short-form</span><span>Captions</span><span>Transitions</span><span>Audio</span></div>
+          </article>
+          <article class="skill-card glass-panel">
+            <div class="card-topline"><span>04 / GRAPHIC DESIGN</span><span class="card-icon">✳</span></div>
+            <h3>Graphic design</h3>
+            <p>Clear, eye-catching thumbnails and graphics with strong composition and readable details.</p>
+            <div class="tag-list"><span>Thumbnails</span><span>Graphics</span><span>Composition</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="experience-section section-wrap" id="resume">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span>04</span><i></i> THE JOURNEY SO FAR</div>
+            <h2>My resume<span>.</span></h2>
+          </div>
+          <a class="resume-link" href="../Neeraj_Kumar_CV.pdf" target="_blank" rel="noopener">Open full resume <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">PERSONAL PROJECT</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">WEB DEVELOPMENT</span>
+              <h3>Responsive portfolio website</h3>
+              <p>Designed and built this portfolio with responsive layouts, theme switching, and interactive details using HTML, CSS, and JavaScript.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">2 YEARS · CREATIVE EXPERIENCE</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">VIDEO EDITING</span>
+              <h3>Video editing &amp; content creation</h3>
+              <p>Short-form videos, social media content, and gaming clips.</p>
+              <ul>
+                <li>Subtitles, captions, transitions, and effects</li>
+                <li>Audio editing and basic color correction</li>
+                <li>Sharpening and visual cleanup</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">FRESHER</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">WORK EXPERIENCE</span>
+              <h3>Entry-level professional</h3>
+              <p>Fresher, seeking an opportunity to begin my career in a professional environment.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">IN PROGRESS</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">ADDITIONAL TRAINING</span>
+              <h3>Python Full Stack diploma</h3>
+              <p>DUCAT · Currently pursuing</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">COMPLETED</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">ADDITIONAL TRAINING</span>
+              <h3>Advanced Excel diploma</h3>
+              <p>RIFA Infotech</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><i></i></div>
+            <div class="timeline-date">2021 — 2025</div>
+            <div class="timeline-content glass-panel">
+              <span class="timeline-type">EDUCATION</span>
+              <h3>Bachelor of Arts</h3>
+              <p>University of Delhi · School of Open Learning</p>
+              <p class="education-extra">12th Standard · NIOS (2019–2020)<br />10th Standard · NIOS (2017–2018)</p>
+            </div>
+          </article>
+        </div>
+        <div class="resume-extra-grid">
+          <article class="resume-extra-card glass-panel">
+            <span class="timeline-type">CORE SKILLS</span>
+            <div class="resume-skill-tags">
+              <span>Web development</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+              <span>Responsive design</span><span>Video editing</span><span>Short-form editing</span>
+              <span>Thumbnail design</span><span>Graphic design</span><span>Captions &amp; subtitles</span>
+              <span>Transitions &amp; effects</span><span>Audio editing</span><span>Color correction</span>
+              <span>Sharpening &amp; cleanup</span><span>Gaming content</span><span>Microsoft Office</span>
+              <span>Back-office operations</span><span>Email management</span><span>Communication</span>
+              <span>Problem-solving</span>
+            </div>
+          </article>
+          <article class="resume-extra-card glass-panel">
+            <span class="timeline-type">HOBBIES</span>
+            <h3>What I enjoy</h3>
+            <p>Playing chess, playing video games, and video editing &amp; content creation.</p>
+            <a class="button button-primary resume-download" href="../Neeraj_Kumar_CV.pdf" download="Neeraj_Kumar_CV.pdf">Download my resume <span aria-hidden="true">↓</span></a>
+          </article>
+        </div>
+        <p class="resume-declaration">I declare that the information shared above is true to the best of my knowledge and belief.</p>
+      </section>
+
+      <section class="contact-section section-wrap" id="contact">
+        <div class="contact-orb" aria-hidden="true"></div>
+        <div class="contact-content">
+          <div class="section-kicker"><span>05</span><i></i> HAVE A PROJECT IN MIND?</div>
+          <h2>Let’s make something<br /><span>people remember.</span></h2>
+          <p>I’m open to web development opportunities, with additional experience in video editing and graphic design.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="tel:+918860042938">Call me <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emojiq600%40gmail.com" target="_blank" rel="noopener noreferrer">Send an email <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-details">
+            <a href="tel:+918860042938">+91 88600 42938</a>
+            <span></span>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emojiq600%40gmail.com" target="_blank" rel="noopener noreferrer">emojiq600@gmail.com</a>
+            <span></span>
+            <a class="contact-instagram" href="https://www.instagram.com/iamemojii/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile @iamemojii">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7" /><circle cx="17.6" cy="6.5" r="1.1" fill="currentColor" /></svg>
+              @iamemojii
+              <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="11" fill="#3897f0" /><path d="m6.8 12.2 3.3 3.2 7.1-7.1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="toolkit-playground" id="toolkit-playground" aria-labelledby="toolkit-title">
+      <h2 class="toolkit-watermark" id="toolkit-title">MY TOOLKIT</h2>
+      <button class="toolkit-sound-toggle" id="toolkit-sound-toggle" type="button" aria-label="Toolkit sounds" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+          <path class="toolkit-sound-waves" d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
+          <path class="toolkit-sound-muted" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
+        </svg>
+        <span class="toolkit-sound-label">Sound on</span>
+      </button>
+      <canvas
+        class="toolkit-canvas"
+        id="toolkit-canvas"
+        aria-label="Interactive physics playground with creative tools and web development skills"
+        role="img"
+      ></canvas>
+      <p class="toolkit-instructions">MOVE TO SCATTER <span>·</span> DRAG TO THROW <span>·</span> TOUCH TO PLAY</p>
+      <p class="toolkit-status" id="toolkit-status" role="status" hidden></p>
+    </section>
+
+    <footer class="site-footer section-wrap">
+      <a class="wordmark" href="#home" aria-label="Back to top">NK<span class="wordmark-dots" aria-hidden="true"><i></i><i></i><i></i></span></a>
+      <p>Designed with care by Neeraj Kumar.</p>
+      <a href="#home">BACK TO TOP ↑</a>
+      <span class="copyright">© <span id="year"></span></span>
+    </footer>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+    <div class="cursor-bubble" id="cursor-bubble" aria-hidden="true"></div>
+  </body>
+</html>
