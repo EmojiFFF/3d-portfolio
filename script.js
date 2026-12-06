@@ -76,6 +76,7 @@ if (avatarVideoBackground && avatarVideo) {
   let targetProgress = .5;
   let currentProgress = .5;
   let pointerY = .5;
+  let hasVideoInput = false;
   let previousFrameTime = 0;
   let animationFrame = 0;
   let motionStartTime = 0;
@@ -90,14 +91,34 @@ if (avatarVideoBackground && avatarVideo) {
 
   avatarVideo.muted = true;
   avatarVideo.playsInline = true;
+  avatarVideo.setAttribute("webkit-playsinline", "");
   avatarVideo.preload = "auto";
+  avatarVideo.controls = false;
 
-  const onPointerMove = (event) => {
-    if (event.pointerType === "touch") return;
+  const onMouseMove = (event) => {
+    hasVideoInput = true;
     targetProgress = Math.max(0, Math.min(1, event.clientX / Math.max(window.innerWidth, 1)));
     pointerY = Math.max(0, Math.min(1, event.clientY / Math.max(window.innerHeight, 1)));
   };
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  if (supportsHover) window.addEventListener("mousemove", onMouseMove, { passive: true });
+
+  const updateVideoFromScroll = () => {
+    hasVideoInput = true;
+    targetProgress = Math.max(
+      0,
+      Math.min(1, window.scrollY / Math.max(document.documentElement.scrollHeight - window.innerHeight, 1))
+    );
+  };
+  window.addEventListener("scroll", updateVideoFromScroll, { passive: true });
+
+  const unlockVideo = () => {
+    if (avatarVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || !avatarVideo.paused) return;
+    avatarVideo.play()
+      .then(() => avatarVideo.pause())
+      .catch((error) => console.debug("The background avatar video could not be unlocked yet.", error));
+  };
+  window.addEventListener("touchstart", unlockVideo, { once: true, passive: true });
+  window.addEventListener("scroll", unlockVideo, { once: true, passive: true });
 
   const drawCover = (source, sourceWidth, sourceHeight) => {
     if (!avatarContext || !sourceWidth || !sourceHeight) return;
@@ -148,6 +169,12 @@ if (avatarVideoBackground && avatarVideo) {
   };
 
   const seekTo = (time) => new Promise((resolve, reject) => {
+    if (avatarVideo.readyState < HTMLMediaElement.HAVE_METADATA ||
+        !Number.isFinite(avatarVideo.duration) || avatarVideo.duration <= 0 ||
+        !Number.isFinite(time)) {
+      reject(new Error("The background avatar video is not ready to seek."));
+      return;
+    }
     if (Math.abs(avatarVideo.currentTime - time) < .001 &&
         avatarVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       resolve();
@@ -173,7 +200,8 @@ if (avatarVideoBackground && avatarVideo) {
   });
 
   const cacheVideoFrames = async () => {
-    if (cacheStarted || !avatarContext || !avatarVideo.videoWidth || !avatarVideo.duration) return;
+    if (cacheStarted || !avatarContext || avatarVideo.readyState < HTMLMediaElement.HAVE_METADATA ||
+        !avatarVideo.videoWidth || !Number.isFinite(avatarVideo.duration) || avatarVideo.duration <= 0) return;
     cacheStarted = true;
     const frameWidth = Math.min(960, avatarVideo.videoWidth);
     const frameHeight = Math.max(1, Math.round(frameWidth * avatarVideo.videoHeight / avatarVideo.videoWidth));
@@ -212,7 +240,7 @@ if (avatarVideoBackground && avatarVideo) {
     const delta = previousFrameTime ? Math.min((time - previousFrameTime) / 1000, .05) : .016;
     previousFrameTime = time;
 
-    if (!supportsHover && !reducedMotion.matches && avatarVideo.duration) {
+    if (!supportsHover && !hasVideoInput && !reducedMotion.matches && avatarVideo.duration) {
       const progress = ((time - motionStartTime) / 11000) % 2;
       targetProgress = progress <= 1 ? progress : 2 - progress;
     }
